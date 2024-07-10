@@ -50,4 +50,6 @@ IoC（控制反轉）是一種設計模式。這個設計就是將原本在程�
 ## Spring 中的 IoC
 IoC 容器中管理的元件也叫做 `bean`。在建立 `bean` 之前，首先需要建立 IoC 容器。 Spring 提供了 IoC 容器的兩種實作方式：
 
+1. BeanFactory Spring 內部使用的介面。面向 Spring 本身，不提供給開發人員使用。
 
+2. ApplicationContext BeanFactory 的子接口，提供了更多高階特性。針對 Spring 的使用者，幾乎所有場合都使用 `ApplicationContext` 而不是底層的 `BeanFactory`。
