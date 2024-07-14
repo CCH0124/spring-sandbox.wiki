@@ -16,12 +16,14 @@
 **Constructor injection**
 
 ```java
-class User {
-    UserService userService;
+@Controller
+public class CarConstructorController {
 
+    private CarService carService;
+    
     @Autowired
-    User(UserService userService) {
-        this.userService= userService;
+    CarConstructorController(CarService carService) {
+        this.carService = carService;
     }
 }
 ```
