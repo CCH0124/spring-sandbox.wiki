@@ -213,3 +213,12 @@ String carType;
 ```
 car.type=Volvo
 ```
+`@Value` 可以設定預設值、陣列、系統變數或是 Map 來進行配置，彈性非常大。
+
+5. @DependsOn
+
+這個註解讓 Spring 在*被註解的 Bean 之前初始化其他 Bean*。通常，這種行為是自動且要基於 Bean 之間的明確依賴關係。只有當依賴關係是隱式的時，例如 JDBC 驅動程式載入或靜態變數初始化，我們才需要此註解。
+
+6. @Configuration
+
+它表明該類別具有 `@Bean` 定義方法。因此 Spring 容器可以處理該類別並產生要在應用程式中使用的 Bean。
