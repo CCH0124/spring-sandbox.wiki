@@ -73,6 +73,8 @@ public class CarArgController {
 
 2. @Bean
 
+在 Spring 中，構成應用程式主要架構，並由 Spring IoC 容器管理的物件稱為 Bean。 Bean 是 Spring IoC 容器實例化、組裝和管理的物件。
+
 此註釋可作用於方法。`@Bean` 是一個實例化 Spring bean 的工廠方法
 
 ```java
@@ -95,19 +97,35 @@ public @interface Bean {
 ```
 
 ```java
-@Bean
-Car car() {
-    return new Car();
+@Configuration
+@ComponentScan(basePackageClasses = Vehicle.class)
+public class Config {
+    @Bean
+    public Brand getBrand() {
+        return new Brand("volvo", 1844);
+    }
 }
 ```
 
 預設上產生的 Bean 與工廠方法具有相同的名稱。如果想以不同的方式命名它，可以使用 name 參數進行別名上的設定。
 
 ```java
-@Bean("car")
-Car car() {
-    return new Car();
+@Configuration
+@ComponentScan(basePackageClasses = Vehicle.class)
+public class Config {
+    @Bean("brand")
+    public Brand getBrand() {
+        return new Brand("volvo", 1844);
+    }
 }
 ```
 
 >注意，所有用 `@Bean` 註解的方法都必須在 `@Configuration` 類別中
+
+3. @Qualifier
+
+透過 `@Qualifier` 和 `@Autowired` 來提供想要在不明確的情況下使用的 Bean。
+
+
+
+
