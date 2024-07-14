@@ -221,4 +221,10 @@ car.type=Volvo
 
 6. @Configuration
 
-它表明該類別具有 `@Bean` 定義方法。因此 Spring 容器可以處理該類別並產生要在應用程式中使用的 Bean。
+它表明該類別具有 `@Bean` 定義方法。因此 Spring 容器可以處理該類別並產生要在應用程式中使用的 Bean。用此註解可取代 xml 宣告方式。
+
+7. @Component
+
+當使用基於註解的配置和類別路徑掃描時，Spring 框架將自動偵測這些類別以進行依賴注入，並由 Spring 容器進行管理。`@Component` 註解則是用來宣告一個普通的 Java 類別為Spring 中的物件（Bean）。
+
+當 Spring 容器掃描到被 `@Component` 標記的類別時，會將其建立實例化並注入到 Spring 容器中，讓其他元件呼叫、依賴。`@Component` 延伸的應用常見的就是 `@Service`、 `@Repository`
