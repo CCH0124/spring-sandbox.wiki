@@ -30,12 +30,14 @@ public class CarConstructorController {
 
 **Setter injection**
 ```java
-class User {
-    UserService userService;
+@Controller
+public class CarSetterController {
 
+    private CarService carService;
+    
     @Autowired
-    void setUserService(UserService  userService) {
-        this.userService= userService;
+    void setCarService(CarService  carService) {
+        this.carService = carService;
     }
 }
 ```
