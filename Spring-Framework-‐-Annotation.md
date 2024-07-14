@@ -41,9 +41,15 @@ class User {
 **Field injection**
 
 ```java
-class User {
+@Controller
+public class CarController {
     @Autowired
-    UserService userService;
+    private CarService carService;
+
+    public void get() {
+        carService.out();
+        System.out.println("Controller Layer");
+    }
 }
 ```
 
