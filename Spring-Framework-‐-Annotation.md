@@ -124,8 +124,92 @@ public class Config {
 
 3. @Qualifier
 
+他可用於變數上、方法或是參數上的註解。基本上和 `@Autowired` 是搭配的。
+
+```java
+@Target({ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER, ElementType.TYPE, ElementType.ANNOTATION_TYPE})
+@Retention(RetentionPolicy.RUNTIME)
+@Inherited
+@Documented
+public @interface Qualifier {
+
+	String value() default "";
+
+}
+```
+
 透過 `@Qualifier` 和 `@Autowired` 來提供想要在不明確的情況下使用的 Bean。
 
+假設定義 `Vehicle` 介面，並由 `Bike` 與 `Car` 來實作
 
+```java
+@Component
+public class Bike implements Vehicle{
 
+	@Override
+	public void printBrand() {
+		System.out.println("Addmotor");
+	}
+    
+}
 
+@Component
+public class Car implements Vehicle {
+
+    @Override
+    public void printBrand() {
+        System.out.println("Volvo");
+    }
+
+}
+
+```
+
+如果 Spring 需要注入一個 `Vehicle`  的 Bean，它會得到多個符合的定義，會出現如下錯誤訊息。
+
+```java
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'carController': Unsatisfied dependency expressed through field 'vehicle': No qualifying bean of type 'org.annotation.qualifier.Vehicle' available: expected single matching bean but found 2: bike,car
+```
+
+在這種情況下，我們可以使用 `@Qualifier` 註解明確提供 `Bean` 的名稱，如下這也表示每次對 `Vehicle` 進行注入都需要搭配 `@Qualifier`。
+
+```java
+@Controller
+public class BikeController {
+    @Autowired
+    @Qualifier("bike")
+    private Vehicle vehicle;
+
+    public void get() {
+        vehicle.printBrand();
+        System.out.println("Bike Controller Layer");
+    }    
+}
+
+@Controller
+public class CarController {
+    @Autowired
+    @Qualifier("car")
+    private Vehicle vehicle;
+
+    public void get() {
+        vehicle.printBrand();
+        System.out.println("Car Controller Layer");
+    }    
+}
+```
+
+4. @Value
+
+可以使用 `@Value` 將屬性值注入到 Bean 中，它可用於建構函式、setter 和 Field 注入等。可以使用 `@Value` 中的定義的字串來與外部配置進行關聯（如 .properties 或 .yaml 檔案）中定義的值。
+
+```java
+@Value("${car.type}")
+String carType;
+```
+
+`.properties` 檔案可以如下定義
+
+```
+car.type=Volvo
+```
