@@ -60,12 +60,15 @@ public class CarController {
 **Arg Injection**
 
 ```java
-class User {
-    UserService userService;
+@Controller
+public class CarArgController {
 
-    public User(@Autowired UserService  userService) {
-        this.userService= userService;
-   }
+    private CarService carService;
+    
+    public CarArgController(@Autowired CarService carService) {
+        this.carService = carService;
+    }
+}
 ```
 
 2. @Bean
