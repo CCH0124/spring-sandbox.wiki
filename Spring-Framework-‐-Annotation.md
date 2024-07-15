@@ -232,6 +232,24 @@ car.type=Volvo
 - `@Repository`
 - `@Controller`
 
+下面的 `@Repository` 包含了  `@Component`
+
+```java
+@Target(ElementType.TYPE)
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+@Component
+public @interface Repository {
+
+	/**
+	 * Alias for {@link Component#value}.
+	 */
+	@AliasFor(annotation = Component.class)
+	String value() default "";
+
+}
+```
+
 另一個 `@ComponentScan`，Spring 使用它將它們(`@Component`)收集到其 `ApplicationContext` 中。而 `@SpringBootApplication` 是一個包含 `@ComponentScan` 的組合註釋，只要 `@SpringBootApplication` 類別位於專案的根目錄下，它就會預設掃描我們定義的每個 `@Component`。前面提到是根目錄，如果不是可藉由配置 `@ComponentScan` 來尋找指定的任何套件。
 
 與 @Bean 相比
@@ -239,3 +257,9 @@ car.type=Volvo
 - `@Component` 與 Spring 的自動偵測相容，但 `@Bean` 需要手動類別實例化。 
 - 使用 `@Bean`，將 bean 的實例化與其類別定義分開。這就是為什麼可以用它來將第三方類別製作成 Spring bean。這也表示可以引入邏輯來決定 bean 使用幾個可能的實例選項中的哪一個。
 
+8. @Lazy
+用來想要延遲初始化 bean 時。在某些情況下，需要在請求時而不是在應用程式啟動時建立 bean。此 `@Lazy` 的行為有所不同，取決於確切放置它的位置。可以把它放在：
+- @Bean 的 Bean 工廠方法上，以延遲方法調用，延遲了 Bean 的創建
+- @Configuration 的類別上，所有包含的 @Bean 方法都會受影響
+- @Component 但不是 @Configuration 的類別上，此 Bean 將被延遲初始化
+- @Autowired 的建構函式、setter 或變數上，延遲加載依賴本身
