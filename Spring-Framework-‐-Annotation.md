@@ -225,6 +225,11 @@ car.type=Volvo
 
 7. @Component
 
-當使用基於註解的配置和類別路徑掃描時，Spring 框架將自動偵測這些類別以進行依賴注入，並由 Spring 容器進行管理。`@Component` 註解則是用來宣告一個普通的 Java 類別為Spring 中的物件（Bean）。
+當使用基於註解的配置和類別路徑掃描時，Spring 框架將*自動偵測這些類別以進行依賴注入，並由 Spring 容器進行管理*。`@Component` 註解則是用來宣告一個普通的 Java 類別為Spring 中的物件（Bean）。
 
-當 Spring 容器掃描到被 `@Component` 標記的類別時，會將其建立實例化並注入到 Spring 容器中，讓其他元件呼叫、依賴。`@Component` 延伸的應用常見的就是 `@Service`、 `@Repository`
+當 Spring 容器掃描到被 `@Component` 標記的類別時，會將其建立實例化並注入到 Spring 容器中，讓其他元件呼叫、依賴。以下的行為都是相同的，因為它們都是用 `@Component` 作為每個註釋的組合註釋
+- `@Service`
+- `@Repository`
+- `@Controller`
+
+另一個 `@ComponentScan`，Spring 使用它將它們(`@Component`)收集到其 `ApplicationContext` 中。而 `@SpringBootApplication` 是一個包含 `@ComponentScan` 的組合註釋，只要 `@SpringBootApplication` 類別位於專案的根目錄下，它就會預設掃描我們定義的每個 `@Component`。前面提到是根目錄，如果不是可藉由配置 `@ComponentScan` 來尋找指定的任何套件。
