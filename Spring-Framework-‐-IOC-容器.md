@@ -55,3 +55,10 @@ IoC 容器中管理的元件也叫做 `bean`。在建立 `bean` 之前，首先�
 2. ApplicationContext BeanFactory 的子接口，提供了更多高階特性，像是解析訊息、支援國際化、發布事件和應用程式層特定上下文(application-layer specific contexts)，這就是我們使用它作為預設 Spring 容器的原因。針對 Spring 的使用者，幾乎所有場合都使用 `ApplicationContext` 而不是底層的 `BeanFactory`。
 
 `BeanFactory` 和 `ApplicationContext` 代表 Spring IoC 容器。
+
+`AnnotationConfigApplicationContext` 是 `ApplicationContext` 的其中一個類型。它可用 `@Configuration`、`@Component` 和 JSR-330 元資料註解的類別作為輸入。下面範例會是之後內容的重要應用核心。
+
+```java
+ApplicationContext context = new AnnotationConfigApplicationContext(config.class);
+Car car = context.getBean(Car.class);
+```
