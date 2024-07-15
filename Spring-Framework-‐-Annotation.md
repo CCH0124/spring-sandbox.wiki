@@ -233,3 +233,9 @@ car.type=Volvo
 - `@Controller`
 
 另一個 `@ComponentScan`，Spring 使用它將它們(`@Component`)收集到其 `ApplicationContext` 中。而 `@SpringBootApplication` 是一個包含 `@ComponentScan` 的組合註釋，只要 `@SpringBootApplication` 類別位於專案的根目錄下，它就會預設掃描我們定義的每個 `@Component`。前面提到是根目錄，如果不是可藉由配置 `@ComponentScan` 來尋找指定的任何套件。
+
+與 @Bean 相比
+- `@Component` 是類別層級的註解，而 `@Bean` 是方法層級的，所以 `@Component` 只是當類別的原始程式碼可編輯時的一個選項。@Bean 是可以使用，但它更繁瑣。 
+- `@Component` 與 Spring 的自動偵測相容，但 `@Bean` 需要手動類別實例化。 
+- 使用 `@Bean`，將 bean 的實例化與其類別定義分開。這就是為什麼可以用它來將第三方類別製作成 Spring bean。這也表示可以引入邏輯來決定 bean 使用幾個可能的實例選項中的哪一個。
+
