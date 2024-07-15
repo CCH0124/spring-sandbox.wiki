@@ -263,3 +263,7 @@ public @interface Repository {
 - @Configuration 的類別上，所有包含的 @Bean 方法都會受影響
 - @Component 但不是 @Configuration 的類別上，此 Bean 將被延遲初始化
 - @Autowired 的建構函式、setter 或變數上，延遲加載依賴本身
+
+9. @Primary
+
+當定義多個相同類型的 bean 時。在這些情況下，注入將不成功，因為 Spring 不知道我們需要哪一個 bean。但可以用 `@Qualifier` 來決定使用哪一個。如果需要一種特定的 bean，而很少需要其他的 bean，可以使用 `@Primary` 來簡易配置。
