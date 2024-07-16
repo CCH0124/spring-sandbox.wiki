@@ -34,3 +34,9 @@
 7. @ResponseStatus
 
 可以指定所需的回應 HTTP 狀態。也可以將它與 `@ExceptionHandler` 一起使用。
+
+8. @Controller
+
+可以使用 `@Controller` 定義一個 Spring MVC 控制器。
+
+9. @RestController
