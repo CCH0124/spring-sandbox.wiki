@@ -25,9 +25,12 @@
 
 5. @ResponseBody
 
-如果使用 `@ResponseBody` Spring 會將該方法的最後結果視為回應。
+如果使用 `@ResponseBody` Spring 會將該方法的最後結果視為 HTTP 回應載體。會跳過 view resolve 過程。
 
 6. @ExceptionHandler
 
+可以聲明自訂錯誤處理方法，當 Controller 下的請求處理過程拋出任何指定的異常時，Spring 呼叫此方法。
 
+7. @ResponseStatus
 
+可以指定所需的回應 HTTP 狀態。
