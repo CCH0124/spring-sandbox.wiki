@@ -8,3 +8,26 @@
 - produces: 此 HTTP method 可以在 HTTP 回應載體中產生哪些 Media Type
 
 `@GetMapping`、`@PostMapping`、`@PutMapping`、`@DeleteMapping` 和 `@PatchMapping` 是 `@RequestMapping` 的不同變體，分別對應不同的 HTTP Method。
+
+2. @RequestBody
+
+它將 HTTP 請求載體對應到一個物件。過程反序列化是自動的，並且取決於請求的內容類型。
+
+3. @PathVariable
+
+會將參數綁定到 URI 模板變數，可以使用 `@RequestMapping` 註解設計 URI 模板，並使用 `@PathVariable` 將方法參數綁定到模板部分之一。
+
+4. @RequestParam
+
+用來存取 HTTP 請求參數(HTTP Parameters)。當 Spring 在請求中發現該參數沒有值或空值時，可以使用 `@RequestParam` 來指定預設注入的值，可透果設定 `defaultValue` 參數設置。
+
+對於存取其他 HTTP 請求部分，像是 cookie 和 header。可以分別使用註解 `@CookieValue` 和 `@RequestHeader` 來存取它們。
+
+5. @ResponseBody
+
+如果使用 `@ResponseBody` Spring 會將該方法的最後結果視為回應。
+
+6. @ExceptionHandler
+
+
+
