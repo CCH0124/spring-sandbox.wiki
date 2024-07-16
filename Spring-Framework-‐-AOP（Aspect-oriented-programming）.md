@@ -4,7 +4,7 @@ AOP 是一種在透過將橫切關注點（cross-cutting concerns）分離來提
 
 1. Aspect
 
-一個 Aspect 是對橫跨多個類的關注點（concern）進行模組化的一種方式。統一 Log 記錄可以是一個橫切關注點的例子。
+一個 Aspect 是對橫跨多個類的關注點（cross-cutting concerns）進行模組化封裝的一種方式。統一 Log 或是限流都可以是一個橫切關注點的例子。
 
 2. Joinpoint
 
@@ -14,8 +14,10 @@ AOP 是一種在透過將橫切關注點（cross-cutting concerns）分離來提
 
 `Pointcut` 是一個謂詞，用於將 `Advice` 與特定 `JoinPoint` 上的 `Aspect` 相關聯。通常將 `Advice` 與 `Pointcut` 表達式關聯起來，`Advice` 會在 `Pointcut` 匹配到的任何 `JoinPoint` 上運行。
 
+`execution(* com.example.service..*(..))`
+
 4. Advice
 
-`Advice` 是在特定 `Joinpoint` 上由 `Aspect` 採取的行動。不同類型的 `Advice` 包括 `around`、`before` 和 `after`。在 Spring 中，`Advice` 被做為攔截器，維持一個環繞 `Joinpoint` 的攔截器鏈。
+`Advice` 是在特定 `Joinpoint` 上由 `Aspect` 採取的行動。不同類型的 `Advice` 包括 `around`、`before` 和 `after` 等。在 Spring 中，`Advice` 被做為攔截器，維持一個環繞 `Joinpoint` 的攔截器鏈。
 
 
