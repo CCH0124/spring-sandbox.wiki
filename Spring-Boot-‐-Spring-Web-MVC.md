@@ -33,4 +33,4 @@
 
 7. @ResponseStatus
 
-可以指定所需的回應 HTTP 狀態。
+可以指定所需的回應 HTTP 狀態。也可以將它與 `@ExceptionHandler` 一起使用。
