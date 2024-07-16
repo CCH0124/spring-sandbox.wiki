@@ -20,4 +20,24 @@ AOP 是一種在透過將橫切關注點（cross-cutting concerns）分離來提
 
 `Advice` 是在特定 `Joinpoint` 上由 `Aspect` 採取的行動。不同類型的 `Advice` 包括 `around`、`before` 和 `after` 等。在 Spring 中，`Advice` 被做為攔截器，維持一個環繞 `Joinpoint` 的攔截器鏈。
 
+5. Weaving
+
+將切面(Aspect)和目標物件連結起來的過程，也就是將通知套用到切點(Pointcut)匹配的連接點。
+
+
+AspectJ VS Spring AOP
+
+Joinpoint | Spring AOP Supported | AspectJ Supported
+-- | -- | --
+Method Call | No | Yes
+Method Execution | Yes | Yes
+Constructor Call | No | Yes
+Constructor Execution | No | Yes
+Static initializer execution | No | Yes
+Object initialization | No | Yes
+Field reference | No | Yes
+Field assignment | No | Yes
+Handler execution | No | Yes
+Advice execution | No | Yes
+
 
