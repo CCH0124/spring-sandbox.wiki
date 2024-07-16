@@ -40,3 +40,9 @@
 可以使用 `@Controller` 定義一個 Spring MVC 控制器。
 
 9. @RestController
+
+`@RestController` 結合了 `@Controller` 和 `@ResponseBody`。
+
+10. @CrossOrigin
+
+請求處理程序啟用跨域通訊。標記在一個類，它將應用於其中的所有請求處理方法。
