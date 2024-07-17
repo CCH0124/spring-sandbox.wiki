@@ -25,6 +25,8 @@ Spring 的 `DispatcherServlet` 負責將 `HttpRequest` 正確協調到正確的�
 
 FROM https://medium.com/@lakshyachampion/the-dispatcherservlet-the-engine-of-request-handling-in-spring-boot-3a85c2bdbe6b
 
+1. 用戶端發送 HTTP 請求至 Spring MVC 應用程式
+2. `DispatcherServlet`（Front Controller）接收並捕獲請求。
 
 ## 常用註解
 1. @RequestMapping
