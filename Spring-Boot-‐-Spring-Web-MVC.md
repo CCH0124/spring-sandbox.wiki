@@ -33,6 +33,64 @@ FROM https://medium.com/@lakshyachampion/the-dispatcherservlet-the-engine-of-req
 6. Handler class 將結果傳回給 `DispatcherServlet `並調用 `ViewResolver`。這檢視對於生成適當的回應格式，例如 HTML、JSON 或其他內容類型。以 ` application/json` 類型來說 Spring Boot 利用 HttpMessageConverters 中 MappingJackson2HttpMessageConverter 將返回的物件轉換成 JSON 格式。
 7. DispatcherServlet 會向客戶端發送回應。表示請求處理過程完成，客戶端將接收後端生成的內容，無論是渲染的網頁還是 JSON 數據，具體取決於控制器執行的操作。
 
+`HandlerAdapter` 介面在 `DispatcherServlet` 請求處理工作流程的各個階段都扮演著重要角色。`HandlerAdapter` 被許多介面實作更簡化了控制器的使用。
+
+以下是 `HandlerAdapter` 實作關係:
+
+![image](https://github.com/user-attachments/assets/bd68dd1a-83c4-49d3-8d54-516b6ce5289b)
+
+以下是 `HandlerAdapter` 的工作流程：
+
+1. 加入鏈中 HandlerExecutionChain：首先，每個 HandlerAdapter 的實作類別都會從 `DispatcherServlet` 的 `getHandler()` 方法中被加入到 `HandlerExecutionChain`中。 
+2. 逐一處理請求 handle()： 然後，隨著處理鏈的執行，每個 `HandlerAdapter` 實作類別的 `handle()` 方法都會處理 `HttpServletRequest` 物件。
+
+
+`SimpleControllerHandlerAdapter` 允許在沒有 `@Controller` 註解的情況下明確實作控制器。 
+`RequestMappingHandlerAdapter` 支援使用 `@RequestMapping` 註解進行註解的方法。這裡重點關注 `@Controller` 註釋。`@RequestMapping` 註解設定處理程序在其關聯的 `WebApplicationContext` 中可用的特定端點。
+
+```java
+@RestController
+@RequestMapping("/api")
+@Tag(name = "Tutorial", description = "Tutorial management APIs")
+public class TutorialController {
+
+  @Autowired TutorialService tutorialService;
+
+  @Operation(
+      summary = "Retrieve all Tutorial by title.",
+      description = "Get all Tutorial object by specifying title.",
+      tags = {"tutorials", "get"})
+  @ApiResponses({
+    @ApiResponse(
+        responseCode = "200",
+        content = {
+          @Content(
+              schema = @Schema(implementation = TutorialResponsePagingDto.class),
+              mediaType = "application/json")
+        }),
+    @ApiResponse(
+        responseCode = "500",
+        description = "System Error.",
+        content = {@Content(schema = @Schema())})
+  })
+  @GetMapping("/tutorials")
+  public ResponseEntity<TutorialResponsePagingDto> getAllTutorials(
+      @Parameter(description = "Search by title.") @RequestParam(required = false, name = "title")
+          final String title,
+      @Parameter(description = "Page number, starting from 0", required = true)
+          @RequestParam(defaultValue = "0", name = "page")
+          int page,
+      @Parameter(description = "Number of items per page", required = true)
+          @RequestParam(defaultValue = "3", name = "size")
+          int size) {
+    var allTutorials = tutorialService.getAllTutorials(title, page, size);
+    return ResponseEntity.ok(allTutorials);
+  }
+}
+```
+
+
+
 ## 常用註解
 1. @RequestMapping
 
