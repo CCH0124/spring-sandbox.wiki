@@ -1,3 +1,5 @@
+Spring Web model-view-controller (MVC) 框架是圍繞 `DispatcherServlet` 設計，它將請求分派給處理程序，具有可配置的處理程序映射、view 解析以及對上傳文件的支援等。
+
 ## 常用註解
 1. @RequestMapping
 
