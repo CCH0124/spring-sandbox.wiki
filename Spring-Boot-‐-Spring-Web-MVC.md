@@ -1,4 +1,11 @@
-Spring Web model-view-controller (MVC) 框架是圍繞 `DispatcherServlet` 設計，它將請求分派給處理程序，具有可配置的處理程序映射、view 解析以及對上傳文件的支援等。
+Spring Web model-view-controller (MVC) 框架是圍繞 `DispatcherServlet` 設計，它將請求分派給處理程序，具有可配置的處理程序映射、view 解析以及對上傳文件的支援等。可用於開發靈活且鬆散耦合的 Web 應用程式。 MVC 模式導致分離應用程式的不同方面（輸入邏輯、業務邏輯和 UI 邏輯），同時在這些元素之間提供鬆散耦合。
+
+- Model 封裝了應用程式數據，通常它們由 POJO 組成 
+- View 負責呈現模型數據，通常它會產生客戶端瀏覽器可以解釋的 HTML。 
+- Controller 負責處理使用者請求並建立適當的模型並將其傳遞給 View 進行渲染
+
+!["Context hierarchy in Spring Web MVC"](https://docs.spring.io/spring-framework/docs/3.2.x/spring-framework-reference/html/images/mvc-contexts.gif)
+From https://docs.spring.io/spring-framework/docs/3.2.x/spring-framework-reference/html/mvc.html
 
 ## 常用註解
 1. @RequestMapping
