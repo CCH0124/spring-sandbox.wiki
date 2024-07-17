@@ -28,6 +28,9 @@ FROM https://medium.com/@lakshyachampion/the-dispatcherservlet-the-engine-of-req
 1. 用戶端發送 HTTP 請求至 Spring MVC 應用程式
 2. `DispatcherServlet`（Front Controller）接收並捕獲請求。並將請求委託給 `Handler Mapping`。
 3. `DispatcherServlet` 的一項關鍵責任是查找 `HandlerMapping`。`HandlerMapping` 負責根據請求 URL、請求方法或其他參數來確定應該由哪個控制器(handler)來處理傳入的請求。當 HandlerMapping 將請求映射到特定的控制器之後，它會返回這個控制器（habdler）的訊息給 `DispatcherServlet`。接著，`DispatcherServlet` 會接收這個控制器的 Bean ID，然後獲取相應的控制器對象並調用該對象的方法，從而將控制權移交給控制器。
+4. Handler class / Controller class 負責創建 command class 物件並執行請求封裝。即，它接收 form data 並將其儲存（也稱為請求封裝）到 command class 物件中。  command class 實際上是一個 Java Bean，其物件保存接收到的 form data。
+5. Handler class 執行自己的業務邏輯或與 Service 或 DAO 類別交互，透過處理請求取得輸出。
+6. Handler class 將 View Resolution 傳回給 `DispatcherServlet `。
 
 ## 常用註解
 1. @RequestMapping
