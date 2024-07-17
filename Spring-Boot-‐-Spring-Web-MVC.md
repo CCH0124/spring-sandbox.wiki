@@ -30,7 +30,8 @@ FROM https://medium.com/@lakshyachampion/the-dispatcherservlet-the-engine-of-req
 3. `DispatcherServlet` 的一項關鍵責任是查找 `HandlerMapping`。`HandlerMapping` 負責根據請求 URL、請求方法或其他參數來確定應該由哪個控制器(handler)來處理傳入的請求。當 HandlerMapping 將請求映射到特定的控制器之後，它會返回這個控制器（habdler）的訊息給 `DispatcherServlet`。接著，`DispatcherServlet` 會接收這個控制器的 Bean ID，然後獲取相應的控制器對象並調用該對象的方法，從而將控制權移交給控制器。
 4. Handler class / Controller class 負責創建 command class 物件並執行請求封裝。即，它接收 form data 並將其儲存（也稱為請求封裝）到 command class 物件中。  command class 實際上是一個 Java Bean，其物件保存接收到的 form data。
 5. Handler class 執行自己的業務邏輯或與 Service 或 DAO 類別交互，透過處理請求取得輸出。
-6. Handler class 將 View Resolution 傳回給 `DispatcherServlet `。
+6. Handler class 將結果傳回給 `DispatcherServlet `並調用 `ViewResolver`。這檢視對於生成適當的回應格式，例如 HTML、JSON 或其他內容類型。以 ` application/json` 類型來說 Spring Boot 利用 HttpMessageConverters 中 MappingJackson2HttpMessageConverter 將返回的物件轉換成 JSON 格式。
+7. DispatcherServlet 會向客戶端發送回應。表示請求處理過程完成，客戶端將接收後端生成的內容，無論是渲染的網頁還是 JSON 數據，具體取決於控制器執行的操作。
 
 ## 常用註解
 1. @RequestMapping
