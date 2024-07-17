@@ -26,7 +26,8 @@ Spring 的 `DispatcherServlet` 負責將 `HttpRequest` 正確協調到正確的�
 FROM https://medium.com/@lakshyachampion/the-dispatcherservlet-the-engine-of-request-handling-in-spring-boot-3a85c2bdbe6b
 
 1. 用戶端發送 HTTP 請求至 Spring MVC 應用程式
-2. `DispatcherServlet`（Front Controller）接收並捕獲請求。
+2. `DispatcherServlet`（Front Controller）接收並捕獲請求。並將請求委託給 `Handler Mapping`。
+3. `DispatcherServlet` 的一項關鍵責任是查找 `HandlerMapping`。`HandlerMapping` 負責根據請求 URL、請求方法或其他參數來確定應該由哪個控制器(handler)來處理傳入的請求。當 HandlerMapping 將請求映射到特定的控制器之後，它會返回這個控制器（habdler）的訊息給 `DispatcherServlet`。接著，`DispatcherServlet` 會接收這個控制器的 Bean ID，然後獲取相應的控制器對象並調用該對象的方法，從而將控制權移交給控制器。
 
 ## 常用註解
 1. @RequestMapping
