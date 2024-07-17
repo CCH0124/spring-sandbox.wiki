@@ -89,7 +89,9 @@ public class TutorialController {
 }
 ```
 
+由 @RequestMapping 註解指定的路徑透過 HandlerMapping 介面在內部進行管理。URL 結構自然相對於 `DispatcherServlet` 本身，由 servlet 映射決定。
 
+`DispatcherServlet` 的核心職責是將傳入的 `HttpRequest` 分派到使用 `@Controller` 或 `@RestController` 註解指定的正確處理程序。
 
 ## 常用註解
 1. @RequestMapping
