@@ -21,6 +21,9 @@ Spring 的 `DispatcherServlet` 負責將 `HttpRequest` 正確協調到正確的�
 - 如果指定了 MultipartResolver，則會檢查請求中的 MultipartFiles 找到的所有文件都會包裝在 MultipartHttpServletRequest 中以進行進一步處理。
 - 在 WebApplicationContext 中聲明的 HandlerExceptionResolver 實現會捕獲在請求處理過程中拋出的異常。
 
+![Request flow](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*w6Q0qIGHk4kxsu3D7EQfrw.png)
+
+FROM https://medium.com/@lakshyachampion/the-dispatcherservlet-the-engine-of-request-handling-in-spring-boot-3a85c2bdbe6b
 
 
 ## 常用註解
