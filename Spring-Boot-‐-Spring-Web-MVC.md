@@ -16,10 +16,10 @@ Spring 的 `DispatcherServlet` 負責將 `HttpRequest` 正確協調到正確的�
 
 - 在關鍵字 DispatcherServlet.WEB_APPLICATION_CONTEXT_ATTRIBUTE 下，與 DispatcherServlet 關聯的 WebApplicationContext 被搜索並提供給處理過程中的所有元素。
 - DispatcherServlet 使用 getHandler() 方法查找為其配置的所有 HandlerAdapter 接口實現——每個找到並配置的實現通過 handle() 方法在處理過程中處理請求。
-- LocaleResolver（語言解析器）可選綁定到請求，以便在處理過程中的各個元素解析語言環境。
-- ThemeResolver（主題解析器）可選綁定到請求，以便元素（例如視圖）確定使用哪個主題。
-- 如果指定了 MultipartResolver（多部分解析器），則會檢查請求中的 MultipartFiles（多部分文件）——找到的所有文件都會包裝在 MultipartHttpServletRequest 中以進行進一步處理。
-- 在 WebApplicationContext 中聲明的 HandlerExceptionResolver（處理器異常解析器）實現會捕獲在請求處理過程中拋出的異常。
+- LocaleResolver 可選綁定到請求，以便在處理過程中的各個元素解析語言環境。
+- ThemeResolver 可選綁定到請求，以便元素（例如視圖）確定使用哪個主題。
+- 如果指定了 MultipartResolver，則會檢查請求中的 MultipartFiles 找到的所有文件都會包裝在 MultipartHttpServletRequest 中以進行進一步處理。
+- 在 WebApplicationContext 中聲明的 HandlerExceptionResolver 實現會捕獲在請求處理過程中拋出的異常。
 
 
 
