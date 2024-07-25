@@ -143,4 +143,41 @@ public class TutorialController {
 
 請求處理程序啟用跨域通訊。標記在一個類，它將應用於其中的所有請求處理方法。
 
-## Interceptors
+## Interceptors 攔截器
+
+`HandlerMapping` 的目的是將處理(Handle)方法對應到 URL。這樣，`DispatcherServlet` 才能夠在處理請求時呼叫它。攔截器攔截請求並處理它們，有助於避免重複的處理器流程，例如日誌和授權檢查。
+
+### Handler Interceptor
+
+Spring 攔截器是一個擴展 `HandlerInterceptorAdapter` 或實作 `HandlerInterceptor` 介面的類別。
+
+HandlerInterceptor 主要三個方法:
+- `prehandle()`  在處理器（Controller）方法執行之前被調用。通常用於進行請求預處理，例如身份驗證、授權、日誌記錄等。如果該方法返回 false，則請求將被攔截，不會繼續執行後續的處理器方法。
+- `postHandle()` 在處理器方法執行之後，但渲染 view 之前被調用。通常用於處理模型數據、處理異常等。
+- `afterCompletion()` 在整個請求完成後含渲染 VIEW。通常用於清理資源，例如關閉資料庫連接、釋放其他資源等。
+
+`preHandle()` 實作方法，該方法傳回一個布林值。
+
+```java
+         default boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
+			throws Exception {
+
+		return true;
+	}
+```
+
+`postHandle()` 實作方法，攔截器在處理請求後但在生成 VIEW 之前立即呼叫此方法。
+
+```java
+	default void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler,
+			@Nullable ModelAndView modelAndView) throws Exception {
+	}
+
+```
+`afterCompletion()`，此方法允許在請求處理完成後執行自訂邏輯。
+
+```java
+	default void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler,
+			@Nullable Exception ex) throws Exception {
+	}
+```
