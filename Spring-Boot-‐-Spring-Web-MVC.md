@@ -13,7 +13,6 @@ Spring 的 `DispatcherServlet` 負責將 `HttpRequest` 正確協調到正確的�
 
 基本上，`DispatcherServlet` 處理傳入的 `HttpRequest`，將請求委派出去，並根據在 Spring 應用中實現的 `HandlerAdapter` 介面處理該請求。這些介面在 Spring 應用中已被實現，並伴隨著指定處理程序、控制器端點和響應對象的註釋。
 
-
 - 在關鍵字 DispatcherServlet.WEB_APPLICATION_CONTEXT_ATTRIBUTE 下，與 DispatcherServlet 關聯的 WebApplicationContext 被搜索並提供給處理過程中的所有元素。
 - DispatcherServlet 使用 getHandler() 方法查找為其配置的所有 HandlerAdapter 接口實現——每個找到並配置的實現通過 handle() 方法在處理過程中處理請求。
 - LocaleResolver 可選綁定到請求，以便在處理過程中的各個元素解析語言環境。
@@ -181,3 +180,44 @@ HandlerInterceptor 主要三個方法:
 			@Nullable Exception ex) throws Exception {
 	}
 ```
+
+### Custom Interceptor
+
+```java
+@Component
+public class LoggerInterceptor implements HandlerInterceptor {
+    private static Logger log = LoggerFactory.getLogger(LoggerInterceptor.class);
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        log.info("[preHandle][" + request + "]" + "[" + request.getMethod() + "]" + request.getRequestURI());
+        return true;
+    }
+
+    @Override
+    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
+                log.info("[postHandle][" + request + "]");
+	}
+
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
+        if (ex != null)
+            ex.printStackTrace();
+        log.info("[afterCompletion][" + request + "][exception: " + ex + "]");
+        log.info("Request and Response is completed");
+    }
+}
+```
+
+實作完之後需要進行配置讓其生效。
+
+```java
+@Configuration
+public class InterceptorConfig implements WebMvcConfigurer {
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(new LoggerInterceptor());
+    }
+}
+```
+
+啟用此配置後，該定義攔截器會處於活動狀態，並且應用程式中的所有請求都將被正確捕獲。如果配置了多個 Spring 攔截器，則 `preHandle()` 方法將按配置順序執行，而 `postHandle()` 和 `afterCompletion()` 方法將依相反順序呼叫。
