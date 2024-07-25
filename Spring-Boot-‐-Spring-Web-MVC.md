@@ -156,7 +156,7 @@ HandlerInterceptor 主要三個方法:
 - `postHandle()` 在處理器方法執行之後，但渲染 view 之前被調用。通常用於處理模型數據、處理異常等。
 - `afterCompletion()` 在整個請求完成後含渲染 VIEW。通常用於清理資源，例如關閉資料庫連接、釋放其他資源等。
 
-`preHandle()` 實作方法，該方法傳回一個布林值。
+`preHandle()` 實作方法，該方法傳回一個布林值，false 則不做後續處理。
 
 ```java
          default boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
