@@ -9,6 +9,11 @@
 - @AfterAll – 表示註釋的方法將在當前類的所有測試方法之後執行
 - @Disabled – 禁用測試類別或方法
 
+Junit 測試生命週期
+
+![](https://howtodoinjava.com/wp-content/uploads/2021/11/JUnit-Test-Life-Cycle-1.jpg)
+
+
 ## 基本註解
 - @BeforeAll
 - @BeforeEach
@@ -34,3 +39,4 @@
 - assumeTrue(condition) 如果條件為真，則繼續執行測試，否則跳過
 - assumeFalse(condition) 如果條件為假，則繼續執行測試，否則跳過
 - assumingThat(condition, executable) 條件為真時執行給定的可執行代碼段
+
