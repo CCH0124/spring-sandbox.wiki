@@ -88,3 +88,11 @@ public class TutorialServiceImp implements TutorialService {
 
 ```
 
+## BDDMockito
+
+BDD 鼓勵使用自然的、人類可讀的語言編寫測試，並專注於應用程式的行為。它定義了一種結構清晰的測試編寫方式，分為三個部分 Arrange、Act、Assert：
+- given 前置條件 (Arrange)
+- when 一個動作 (Act)
+- then 驗證輸出 (Assert)
+
+
