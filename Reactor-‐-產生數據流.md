@@ -40,4 +40,6 @@ Publisher<String> just = Mono.just("Hello");
 在訂閱之前，數據不會開始流動。上面是在一個主線程執行。
 
 1. onSubscribe() – 當訂閱流時，會調用此方法
-2. 
+2. request(unbounded) - 當調用 `subscribe` 時，在後台正在創建一個 `Subscription`，該訂閱從流中請求元素。在這種情況下，它預設為 `unbounded`，表示它請求每個可用的元素。
+3. onNext() – 在每個元素上都調用此函數
+4. onComplete() – 在收到最後一個元素後調用。實際上還有一個 `onError()`，如果有異常，它會被調用。
