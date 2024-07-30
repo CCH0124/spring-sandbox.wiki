@@ -38,3 +38,6 @@ Publisher<String> just = Mono.just("Hello");
 ```
 
 在訂閱之前，數據不會開始流動。上面是在一個主線程執行。
+
+1. onSubscribe() – 當訂閱流時，會調用此方法
+2. 
