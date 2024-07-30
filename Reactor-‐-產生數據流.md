@@ -25,3 +25,16 @@ Publisher<String> just = Mono.just("Hello");
 
 有了產生流，需要訂閱它才能發出元素。
 
+```java
+        List<Integer> eles = new ArrayList<>();
+        
+        Flux.just(1,2,3,4).log().map(i -> {
+            LOGGER.info("{}:{}", i, Thread.currentThread());
+            return i * 2;
+        })
+        .subscribe(eles::add);
+
+       Assertions.assertIterableEquals(eles, List.of(2, 4, 6, 8));
+```
+
+在訂閱之前，數據不會開始流動。上面是在一個主線程執行。
