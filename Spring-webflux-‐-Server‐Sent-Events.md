@@ -19,4 +19,13 @@ public final class ServerSentEvent<T> {
 	private final T data;
 ...
 ```
+
+ServerSentEvent 提供的優勢
+
+- 可以處理實際場景中所需的事件元數據
+- 可以忽略 `text/event-stream` 聲明
+
+對於 ServerSentEvent 還可以新增一個 `comment` 和一個 `retry`，它將指定嘗試傳送事件時要使用的重新連線時間。
+
 最後需要考慮的是使用 SSE 流與使用 WebSockets 之間的區別。WebSockets 提供了伺服器和客戶端之間的全雙工（雙向）通信，而 SSE 則使用單向通信。此外，WebSockets 不是 HTTP 協定，與 SSE 相反，它不提供錯誤處理標準。
+
