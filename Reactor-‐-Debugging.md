@@ -34,3 +34,5 @@ java.lang.IllegalArgumentException: Vehicle name is not valid!
                             error);
                 });
 ```
+
+Reactor 提供 [Hooks](https://projectreactor.io/docs/core/release/reference/#hooks) 類，可以配置 Flux 和 Mono 的行為。
