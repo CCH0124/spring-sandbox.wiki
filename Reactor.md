@@ -7,3 +7,14 @@
 ![](https://projectreactor.io/docs/core/release/reference/images/flux.svg)
 
 有三個元素，會經過中間的 operator 作一些操作，並得到新的流。
+
+在 Reactor 中有 `publisher<T>` 的介面。其，提供兩種不同的實作 `Mono<T>` 和 `Flux<T>`。
+
+**Mono**
+```
+               o
+Mono --------------------> subscriber
+ |                             |
+ |                             |
+ ----------subscription<------- request=3
+```
