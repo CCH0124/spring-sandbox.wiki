@@ -1,6 +1,11 @@
 - non-blocking
 - Flux for [N] elements
+  - Stream of message
+  - Backpressure
 - Mono for [0|1] elements
+  - No Stream
+  - No Backpressure
+  - A light weight publisher
 
 [projectreactor | docs ](https://projectreactor.io/docs/core/release/reference/)
 
