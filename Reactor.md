@@ -23,3 +23,15 @@ Mono --------------------> subscriber
  |                             |
  ----------subscription<------- request=3
 ```
+
+
+|Method|Usage|
+|---|---|
+|just||
+|empty||
+|error||
+|fromSupplier||
+|fromCallable||
+|fromFuture||
+|fromRunnable||
+|defer||
