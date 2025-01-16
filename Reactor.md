@@ -15,7 +15,7 @@
 
 在 Reactor 中有 `publisher<T>` 的介面。其，提供兩種不同的實作 `Mono<T>` 和 `Flux<T>`。
 
-**Mono**
+### Mono
 ```
                o
 Mono --------------------> subscriber
@@ -35,3 +35,7 @@ Mono --------------------> subscriber
 |fromFuture||
 |fromRunnable||
 |defer||
+
+### Flux
+
+Flux.create and FluxSink
