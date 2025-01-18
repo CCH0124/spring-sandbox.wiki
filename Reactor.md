@@ -39,3 +39,7 @@ Mono --------------------> subscriber
 ### Flux
 
 Flux.create and FluxSink
+
+Flux.generate and SynchronousSink 
+
+FluxSink and SynchronousSink  diff
