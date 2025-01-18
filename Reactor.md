@@ -48,6 +48,6 @@ FluxSink and SynchronousSink  diff
 |Flux.create|Flux.generate|
 |---|---|
 |Accepts a `Consumer<FluxSink<T>>`|Accepts a `Consumer<SynchronousSink<T>>`|
-|Consumer is invoked again and again|Consumer is invoked only once|
+|Consumer is invoked only once|Consumer is invoked again and again|
 |Consumer can emit 0..N elements immediateely without worring about downstream demand.|Consumer can emit only one element. Dpwnstream demand is respected!|
 |Thread-safe| N/A|
