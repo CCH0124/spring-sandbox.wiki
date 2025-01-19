@@ -52,7 +52,7 @@ FluxSink and SynchronousSink  diff
 |Consumer can emit 0..N elements immediateely without worring about downstream demand.|Consumer can emit only one element. Dpwnstream demand is respected!|
 |Thread-safe| N/A|
 
-
+[baeldung | flux-create-generate#flux-create-vs-flux-generate](https://www.baeldung.com/java-flux-create-generate#flux-create-vs-flux-generate)
 
 |Method|Usage|
 |---|---|
