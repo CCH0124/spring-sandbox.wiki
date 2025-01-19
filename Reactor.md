@@ -51,3 +51,18 @@ FluxSink and SynchronousSink  diff
 |Consumer is invoked only once|Consumer is invoked again and again|
 |Consumer can emit 0..N elements immediateely without worring about downstream demand.|Consumer can emit only one element. Dpwnstream demand is respected!|
 |Thread-safe| N/A|
+
+
+
+|Method|Usage|
+|---|---|
+|filter||
+|map||
+|take/takeWhile/takeUntil||
+|delayElements||
+|do Hooks||
+|onErrorReturn/onErrorResume/onErrorContinue||
+|timeout||
+|defaultIfEmpty/switchIfEmpty||
+|handle||
+|transform||
