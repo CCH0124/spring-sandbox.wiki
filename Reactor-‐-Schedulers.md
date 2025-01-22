@@ -1,10 +1,10 @@
 
-|Scheduler|Usage|
-|---|---|
-|boundedElastic|Netwok/time-consuming/blocking operations|
-|parallel|CPU intensive tasks|
-|single|A single dedicated thread for one-off tasks|
-|immediate|Current thread|
+|Scheduler|of threads|Usage|
+|---|---|---|
+|boundedElastic|10 * number of cpu|Netwok/time-consuming/blocking operations|
+|parallel|Number of CPU|CPU intensive tasks|
+|single|1|A single dedicated thread for one-off tasks|
+|immediate|N/A|Current thread|
 
 Operator for Scheduling
 
