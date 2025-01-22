@@ -44,6 +44,7 @@ Flux.generate and SynchronousSink
 
 FluxSink and SynchronousSink  diff
 
+[baeldung | flux-create-vs-flux-generate](https://www.baeldung.com/java-flux-create-generate#flux-create-vs-flux-generate)
 
 |Flux.create|Flux.generate|
 |---|---|
