@@ -57,3 +57,9 @@
 
 基本上，這就是 Reactive 拉取背壓。範例請求上游只在準備好時推送一定數量的元素。如果想像自己正在接收來自 Twitter 的推文，那麼上游將決定如何處理這些推文。如果推文進來了，但下游沒有請求，那麼上游可以丟棄這些項目、將它們存儲在緩衝區中，或使用其他策略。
 
+|Strategy|Behavior|
+|---|---|
+|buffer|keep in memory|
+|error|throw error to the downstream|
+|drop|Once the queue is full, new items will be dropped|
+|latest|Once the queue is full, keep 1 latest item as and when it arrives. drop old.|
